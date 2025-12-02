@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TaskShift — Drop Servicing Agency</title>
+    <style>
+        :root {
+            --bg: #0f1724;
+            --accent: #2563eb;
+            --card: #0b1220;
+            --muted: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.04)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+            color: #e6eef8;
+            background: linear-gradient(180deg, #071021 0%, #071827 60%);
+            -webkit-font-smoothing: antialiased
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(6px);
+            z-index: 50;
+            background: rgba(7, 10, 20, 0.85);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        nav a.active {
+            color: white;
+            background: var(--glass)
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 34px auto;
+            padding: 0 20px
+        }
+
+        .hero {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            padding: 36px;
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.08), rgba(17, 24, 39, 0.05));
+            border-radius: 20px
+        }
+
+        .hero-left {
+            flex: 1
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin: 6px 0 12px;
+            color: #fff
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin: 0 0 18px
+        }
+
+        .cta {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px;
+            border-radius: 10px;
+            color: #cfe3ff;
+            font-size: 13px
+        }
+
+        .hero-right {
+            width: 420px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 18px;
+            border-radius: 12px
+        }
+
+        .service-pill {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            margin-bottom: 10px;
+            font-size: 14px
+        }
+
+        section {
+            margin-top: 28px
+        }
+
+        h2 {
+            color: #dff0ff;
+            margin-bottom: 12px;
+            font-size: 22px
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px
+        }
+
+        .services-grid {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))
+        }
+
+        .card {
+            background: var(--card);
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6)
+        }
+
+        .portfolio-grid {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))
+        }
+
+        .thumb {
+            height: 160px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.02));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 14px
+        }
+        .logo-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ffffff;
+    border: 3px solid #0F62FE;
+}
+
+
+        form {
+            display: grid;
+            gap: 10px
+        }
+
+        input,
+        textarea,
+        button {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: transparent;
+            color: #dbeafe;
+            font-size: 14px
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical
+        }
+
+        button {
+            background: var(--accent);
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        footer {
+            margin: 40px 0 80px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .page {
+            display: none
+        }
+
+        .page.active {
+            display: block
+        }
+
+        @media (max-width:720px) {
+            .hero {
+                flex-direction: column
+            }
+
+            .hero-right {
+                width: 100%
+            }
+
+            nav {
+                display: none
+            }
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+            font-size: 14px
+        }
+
+        .whatsapp-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: #075E54;
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px
+        }
+
+        .small-muted {
+            font-size: 12px;
+            color: var(--muted)
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+       <div class="brand">
+    <div style="display:flex; align-items:center; gap:10px;">
+        <!-- Logo Image -->
+        <img src="https://i.pinimg.com/736x/c3/a6/ef/c3a6ef14cd4bdc508d7d6ebf2ee631a1.jpg" alt="TaskShift Logo" class="logo-img">
+    </div>
+
+
+            <div>
+                <div style="font-weight:700">TaskShift</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px">Smart Drop-Servicing</div>
+            </div>
+        </div>
+        <nav id="mainNav">
+            <a href="#home" data-link>Home</a>
+            <a href="#about" data-link>About</a>
+            <a href="#services" data-link>Services</a>
+            <a href="#portfolio" data-link>Portfolio</a>
+            <a href="#contact" data-link>Contact</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- HOME -->
+        <div id="home" class="page active">
+            <div class="hero card">
+                <div class="hero-left">
+                    <h1>Grow faster. Launch smarter. TaskShift handles the work.</h1>
+                    <p>We connect you with vetted freelancers who deliver Video Editing, Graphics Design, Digital
+                        Marketing, and Web UI/UX & Frontend — all managed end-to-end by TaskShift.</p>
+                    <a class="cta" href="#services">Get Started</a>
+                    <div class="stats">
+                        <div class="stat">20+ Projects Delivered</div>
+                        <div class="stat">Trusted Freelancers</div>
+                        <div class="stat">Quick Turnaround</div>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div style="font-weight:700;margin-bottom:8px">Popular Services</div>
+                    <div class="service-pill">Video Editing — Reels, Shorts, Ads</div>
+                    <div class="service-pill">Graphics Design — Logo, Business Card, CV Maker, PPT Maker, Banner, Ad
+                        Banner, Thumbnail, LinkedIn Professional Post</div>
+                    <div class="service-pill">Digital Marketing — Social Ads, SEO, Growth Strategy</div>
+                    <div class="service-pill">Web Design UI/UX & Frontend — Figma designs, responsive frontends</div>
+                </div>
+            </div>
+            <section>
+                <h2>Why TaskShift?</h2>
+                <div class="grid services-grid">
+                    <div class="card"><strong>End-to-end delivery</strong>
+                        <p style="color:var(--muted)">We manage freelancers so you get a single point of contact and
+                            consistent quality.</p>
+                    </div>
+                    <div class="card"><strong>Vetted talent</strong>
+                        <p style="color:var(--muted)">Carefully selected professionals with real experience.</p>
+                    </div>
+                    <div class="card"><strong>Transparent pricing</strong>
+                        <p style="color:var(--muted)">Clear scopes and milestone-based billing.</p>
+                    </div>
+                    <div class="card"><strong>Fast turnarounds</strong>
+                        <p style="color:var(--muted)">Efficient project management and delivery.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABOUT -->
+        <div id="about" class="page">
+            <section>
+                <h2>About Antaran & TaskShift</h2>
+                <div class="card">
+                    <p style="color:var(--muted)"><strong>Antaran Adhwaryu</strong> — B.Tech CSE student focused on web
+                        dev, AI engineering and tech. TaskShift delivers professional services by managing skilled
+                        freelancers. Hobbies: financial markets, trading, cooking, travelling.</p>
+                </div>
+            </section>
+            <section>
+                <h2>Mission & Values</h2>
+                <div class="grid services-grid">
+                    <div class="card"><strong>Client-first</strong>
+                        <p style="color:var(--muted)">We prioritise your goals and ROI.</p>
+                    </div>
+                    <div class="card"><strong>Quality</strong>
+                        <p style="color:var(--muted)">Every freelancer is vetted and results-driven.</p>
+                    </div>
+                    <div class="card"><strong>Reliability</strong>
+                        <p style="color:var(--muted)">Clear timelines, regular updates, and ownership.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SERVICES -->
+        <div id="services" class="page">
+            <section>
+                <h2>Services — What We Offer</h2>
+                <div class="grid services-grid">
+                    <div class="card">
+                        <h3>Video Editing</h3>
+                        <p style="color:var(--muted)">Reels, shorts, ads, motion graphics, grading & storytelling.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Graphics Design</h3>
+                        <p style="color:var(--muted)">Logo, business card, CV maker, PPT maker, banner ads, thumbnails,
+                            LinkedIn posts & full brand kit.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Digital Marketing</h3>
+                        <p style="color:var(--muted)">Social ads, SEO, content strategy, audience growth.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Web UI/UX & Frontend</h3>
+                        <p style="color:var(--muted)">Figma design + responsive frontend for businesses & creators.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>How It Works</h2>
+                <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:10px">
+                    <div class="card"><strong>1. Brief</strong>
+                        <p style="color:var(--muted)">Share your requirements.</p>
+                    </div>
+                    <div class="card"><strong>2. Plan</strong>
+                        <p style="color:var(--muted)">We provide timeline & cost estimate.</p>
+                    </div>
+                    <div class="card"><strong>3. Delivery</strong>
+                        <p style="color:var(--muted)">We execute & share milestones.</p>
+                    </div>
+                    <div class="card"><strong>4. Support</strong>
+                        <p style="color:var(--muted)">Edits & post-launch support.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PORTFOLIO -->
+        <div id="portfolio" class="page">
+            <section>
+                <h2>Portfolio</h2>
+                <div class="grid portfolio-grid">
+
+                    <!-- Video Editing -->
+                    <div class="card">
+                        <div class="thumb">
+                            <img src="https://i.pinimg.com/736x/b6/bc/4d/b6bc4d830b0e9efd3e01c4ef512f925c.jpg" alt="Video Editing">
+                        </div>
+                        <h4 style="margin:12px 0 6px">Video Editing</h4>
+                        <p style="color:var(--muted)">Your story , our cut.</p>
+                        <!-- Link Box -->
+                        <a href="#" target="_blank" class="work-link"><b>View Work</b></a>
+                    </div>
+
+                    <!-- Logo Design -->
+                    <div class="card">
+                        <div class="thumb">
+                            <img src="https://i.pinimg.com/736x/54/e5/e0/54e5e0d5e8de151872ed58d779fa2747.jpg" alt="Graphics Design">
+                        </div>
+                        <h4 style="margin:12px 0 6px">Graphics Design</h4>
+                        <p style="color:var(--muted)">Identity for a fintech business.</p>
+                        <!-- Link Box -->
+                        <a href="https://drive.google.com/drive/folders/140A9JNWTP4Uo0G3cKbIeqaHgZVVI9m-u"
+                            target="_blank" class="work-link"><b>View Work></b></a>
+                    </div>
+
+                    <!-- Marketing / Ad Campaign -->
+                    <div class="card">
+                        <div class="thumb">
+                            <img src="https://i.pinimg.com/736x/2f/63/f0/2f63f0c0723fa14abb46b1132dec5a41.jpg" alt="Digital Marketing">
+                        </div>
+                        <h4 style="margin:12px 0 6px">Digital Marketing</h4>
+                        <p style="color:var(--muted)">Conversion-focused digital ads.</p>
+                        <!-- Link Box -->
+                        <a href="#" target="_blank" class="work-link"><b>View Work</b></a>
+                    </div>
+
+                    <!-- Web / UI-UX & Frontend -->
+                    <div class="card">
+                        <div class="thumb">
+                            <img src="https://i.pinimg.com/736x/1c/7a/b6/1c7ab680e7fb6d6058265a6c7d72c3ba.jpg" alt="Web UI/UX & Frontend">
+                        </div>
+                        <h4 style="margin:12px 0 6px">Web UI/UX & Frontend</h4>
+                        <p style="color:var(--muted)">Design for delight.</p>
+                        <!-- Link Box -->
+                        <a href="#" target="_blank" class="work-link"><b>View Work</b></a>
+                    </div>
+
+                </div>
+
+
+            </section>
+        </div>
+        <style>
+            .thumb img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 10px;
+            }
+        </style>
+        <!-- CONTACT -->
+        <div id="contact" class="page">
+            <section>
+                <h2>Contact</h2>
+                <div class="card" style="display:flex;gap:18px;flex-wrap:wrap">
+                    <div style="flex:1;min-width:260px">
+                        <p style="color:var(--muted)">Ready to start? Contact us — response within 1 hour.</p>
+
+                        <!-- Email -->
+                        <div class="contact-row">
+                            <div class="small-muted">Email:</div>
+                            <div><strong>enquirytaskshift@gmail.com</strong></div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="contact-row">
+                            <div class="small-muted">Phone:</div>
+                            <div><strong>+91-6296689852</strong></div>
+                        </div>
+
+                        <!-- WhatsApp (two numbers) -->
+                        <div class="contact-row">
+                            <div class="small-muted">WhatsApp:</div>
+                            <div style="display:flex;flex-direction:column;gap:6px">
+                                <a class="whatsapp-pill" href="https://wa.me/916296689852" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <span>💬</span><span>Chat on WhatsApp (6296689852)</span>
+                                </a>
+                                <a class="whatsapp-pill" href="https://wa.me/919832729066" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <span>💬</span><span>Chat on WhatsApp (9832729066)</span>
+                                </a>
+                                <div class="small-muted">
+                                    QR:
+                                    <a href="https://wa.me/qr/233OYPFXI2DVH1" target="_blank" rel="noopener noreferrer"
+                                        style="color:inherit">
+                                        Open QR
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="flex:1;min-width:300px">
+                        <form id="contactForm">
+                            <input id="name" name="name" placeholder="Your name" required />
+                            <input id="email" name="email" type="email" placeholder="Email" required />
+                            <textarea id="message" name="message"
+                                placeholder="Message — project brief, budget, deadline" required></textarea>
+                            <button type="submit">Send Contract Details</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <div style="max-width:900px;margin:auto;color:var(--muted)">© 2025 TaskShift — Built by Antaran Adhwaryu &
+                Mohannata Ghosh. All rights reserved.</div>
+        </footer>
+    </main>
+
+    <!-- Slide-out Enquiry Form -->
+    <div id="contractSlide"
+        style="position:fixed;top:0;right:-460px;width:420px;height:100vh;background:#0b1220;box-shadow:-4px 0 16px rgba(0,0,0,0.4);transition:0.4s;padding:28px;z-index:9999;overflow-y:auto;border-left:2px solid rgba(255,255,255,0.05)">
+        <h2 style="margin-top:0;text-align:center">Send Your Enquiry</h2>
+        <p style="color:#94a3b8;text-align:center;margin-bottom:20px">We will reply within 1 hour.</p>
+        <form id="slideContractForm" style="display:grid;gap:12px">
+            <input placeholder="Your Name" id="cname" required />
+            <input type="email" placeholder="Your Email" id="cemail" required />
+            <textarea placeholder="Tell us about your project..." id="cmsg" required></textarea>
+            <button type="submit"
+                style="padding:12px;border-radius:10px;background:#2563eb;color:white;border:none;cursor:pointer">Submit
+                Enquiry</button>
+        </form>
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+            <button id="waBtn"
+                style="flex:1;padding:10px;border-radius:8px;background:#25D366;border:none;color:white;cursor:pointer">WhatsApp</button>
+            <button onclick="toggleContractSlide()"
+                style="padding:10px;border-radius:8px;background:transparent;border:1px solid #2563eb;color:#2563eb;cursor:pointer">Close</button>
+        </div>
+    </div>
+
+    <button onclick="toggleContractSlide()"
+        style="position:fixed;bottom:26px;right:26px;padding:14px 20px;border-radius:50px;background:#2563eb;color:white;border:none;font-weight:600;cursor:pointer;z-index:9000;box-shadow:0 4px 14px rgba(0,0,0,0.4)">Enquiry</button>
+
+    <script>
+        /* ---- CONFIG ---- */
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xldvjzor';
+        const GOOGLE_SHEETS_WEBHOOK = '';
+        const WHATSAPP_NUMBER = '916296689852'; // main number used for auto-WhatsApp
+
+        /* ---- SPA Routing ---- */
+        (function () {
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('[data-link]');
+            function showPage(hash) {
+                const id = (hash || '#home').replace('#', '');
+                pages.forEach(p => p.id === id ? p.classList.add('active') : p.classList.remove('active'));
+                navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            showPage(location.hash || '#home');
+            window.addEventListener('hashchange', () => showPage(location.hash));
+        })();
+
+        /* ---- POST JSON Helper ---- */
+        async function postJSON(url, data) {
+            return await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+        }
+
+        /* ---- WhatsApp Helper ---- */
+        function openWhatsApp(prefill) {
+            const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(prefill);
+            window.open(url, '_blank');
+        }
+
+        /* ---- Main Contact Form ---- */
+        document.getElementById('contactForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name || !email || !message) { alert('Please fill all fields.'); return; }
+
+            const payload = { name, email, message, source: 'contact_page', ts: new Date().toISOString() };
+
+            /* 1 — Formspree */
+            try {
+                const fd = new FormData();
+                fd.append('name', name);
+                fd.append('_replyto', email);
+                fd.append('message', message);
+                const r = await fetch(FORMSPREE_ENDPOINT, { method: 'POST', body: fd });
+                if (r.ok) { alert('Thank you! Your enquiry has been sent.'); this.reset(); return; }
+            } catch (err) { console.warn(err); }
+
+            /* 2 — Google Sheet (optional) */
+            if (GOOGLE_SHEETS_WEBHOOK) {
+                const r2 = await postJSON(GOOGLE_SHEETS_WEBHOOK, payload);
+                if (r2.ok) { alert('Enquiry saved.'); this.reset(); return; }
+            }
+
+            /* 3 — WhatsApp fallback */
+            openWhatsApp(`Hi, I am ${name}.\n\n${message}\n\nEmail: ${email}`);
+            this.reset();
+        });
+
+        /* ---- Slide Enquiry ---- */
+        function toggleContractSlide() {
+            const slide = document.getElementById('contractSlide');
+            slide.style.right = slide.style.right === '0px' ? '-460px' : '0px';
+        }
+
+        document.getElementById('slideContractForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const n = document.getElementById('cname').value.trim();
+            const e1 = document.getElementById('cemail').value.trim();
+            const m = document.getElementById('cmsg').value.trim();
+            if (!n || !e1 || !m) { alert('Please fill all fields.'); return; }
+
+            const payload = { name: n, email: e1, message: m, source: 'slide', ts: new Date().toISOString() };
+
+            /* 1 — Formspree */
+            try {
+                const fd = new FormData();
+                fd.append('name', n);
+                fd.append('_replyto', e1);
+                fd.append('message', m);
+                const r = await fetch(FORMSPREE_ENDPOINT, { method: 'POST', body: fd });
+                if (r.ok) { alert('Thank you! Enquiry sent.'); this.reset(); toggleContractSlide(); return; }
+            } catch (err) { console.warn(err); }
+
+            /* 2 — Google Sheet */
+            if (GOOGLE_SHEETS_WEBHOOK) {
+                const r2 = await postJSON(GOOGLE_SHEETS_WEBHOOK, payload);
+                if (r2.ok) { alert('Saved.'); this.reset(); toggleContractSlide(); return; }
+            }
+
+            /* 3 — WhatsApp fallback */
+            openWhatsApp(`Hi, I am ${n}.\n\n${m}\n\nEmail: ${e1}`);
+            this.reset(); toggleContractSlide();
+        });
+
+        /* ---- WhatsApp Quick Button ---- */
+        document.getElementById('waBtn').addEventListener('click', function () {
+            const name = document.getElementById('cname').value.trim() || 'Client';
+            const msg = document.getElementById('cmsg').value.trim() || '';
+            openWhatsApp(`Hi, I am ${name}.\n\n${msg}`);
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                const s = document.getElementById('contractSlide');
+                if (s.style.right === '0px') toggleContractSlide();
+            }
+        });
+    </script>
+</body>
+
+</html>
